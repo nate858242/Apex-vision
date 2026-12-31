@@ -7,3 +7,6 @@ Camera requests 1280×720 (actual resolution shown); default object confidence 4
 
 ## Web 2.2
 Adaptive default adjusts analysis resolution between 320, 416 and 480 px using measured latency; Speed mode requests a shorter scheduling interval at 320 px. Canvas redraws on new observations or geometry changes rather than on every display frame. Telemetry updates are coalesced; inference stays single-flight, including still inspection. This does not add object categories, guarantee frame rate, or introduce persistent tracking. Physical device validation pending.
+
+## Web 2.3
+Identify item freezes the center crop and uses the separate MobileNet v2 ImageNet classifier (1,000-class vocabulary), displays up to five predictions above 15% and resumes live analysis afterward. It does not produce additional live bounding boxes. Searchable catalog contains the existing 80 COCO live categories. All inference remains local and on-demand; libraries/model weights load over internet. Device and model endpoint verification pending.
