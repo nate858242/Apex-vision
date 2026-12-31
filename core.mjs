@@ -1,0 +1,6 @@
+export function iou(a,b){const w=Math.max(0,Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x)),h=Math.max(0,Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y)),s=w*h;return s/(a.w*a.h+b.w*b.h-s||1)}
+export function normalize(box,W,H,label,score){if(![...box,W,H].every(Number.isFinite)||W<=0||H<=0)return null;const [x,y,w,h]=box,l=Math.max(0,Math.min(1,x/W)),t=Math.max(0,Math.min(1,y/H)),r=Math.max(0,Math.min(1,(x+w)/W)),b=Math.max(0,Math.min(1,(y+h)/H));return r>l&&b>t?{x:l,y:t,w:r-l,h:b-t,label,score:Number.isFinite(score)?score:null}:null}
+export function smooth(prev,next,alpha=.78){const used=new Set();return next.map(n=>{if(n.label==="person"||n.label==="face")return n;let best=-1,over=.35;prev.forEach((p,i)=>{if(!used.has(i)&&p.label===n.label){const v=iou(p,n);if(v>over){over=v;best=i}}});if(best<0)return n;used.add(best);const p=prev[best];return {...n,x:p.x+(n.x-p.x)*alpha,y:p.y+(n.y-p.y)*alpha,w:p.w+(n.w-p.w)*alpha,h:p.h+(n.h-p.h)*alpha}})}
+export function fit(w,h,W,H,mirror=false){const s=Math.min(W/w,H/h),dw=w*s,dh=h*s;return {x:(W-dw)/2,y:(H-dh)/2,w:dw,h:dh,mirror}}
+export function mapBox(n,f){return {x:f.x+(f.mirror?1-n.x-n.w:n.x)*f.w,y:f.y+n.y*f.h,w:n.w*f.w,h:n.h*f.h}}
+export function interval(ms,base){return Math.max(base,Math.min(1600,Math.round(ms*1.3)))}
