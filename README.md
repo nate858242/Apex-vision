@@ -10,3 +10,6 @@ Adaptive default adjusts analysis resolution between 320, 416 and 480 px using m
 
 ## Web 2.3
 Identify item freezes the center crop and uses the separate MobileNet v2 ImageNet classifier (1,000-class vocabulary), displays up to five predictions above 15% and resumes live analysis afterward. It does not produce additional live bounding boxes. Searchable catalog contains the existing 80 COCO live categories. All inference remains local and on-demand; libraries/model weights load over internet. Device and model endpoint verification pending.
+
+## Web 2.4
+Adds local photo analysis (camera stops when selecting an image), two photo models, a clear action, numeric session summary and opt-in local save, measured preview FPS where browser supports video frame callbacks, saved preferences, preview-only pause/resume, two automatic inference retries and manual retry, and invalidation of results on changes to image geometry. No new live categories, camera FPS guarantee, biometric identity matching, or persistent target tracking. Photos are held in memory only. Physical iPhone and model execution tests pending.
