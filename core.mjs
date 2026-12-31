@@ -4,3 +4,7 @@ export function smooth(prev,next,alpha=.78){const used=new Set();return next.map
 export function fit(w,h,W,H,mirror=false){const s=Math.min(W/w,H/h),dw=w*s,dh=h*s;return {x:(W-dw)/2,y:(H-dh)/2,w:dw,h:dh,mirror}}
 export function mapBox(n,f){return {x:f.x+(f.mirror?1-n.x-n.w:n.x)*f.w,y:f.y+n.y*f.h,w:n.w*f.w,h:n.h*f.h}}
 export function interval(ms,base){return Math.max(base,Math.min(1600,Math.round(ms*1.3)))}
+export function expiry(ms){return Math.max(1100,Math.min(2200,Math.round(ms*1.4+350)))}
+export function cropRegion(w,h,zoom){const z=Math.max(1,Math.min(2,zoom));return {x:(w-w/z)/2,y:(h-h/z)/2,w:w/z,h:h/z}}
+export function uncrop(b,c,w,h){return {...b,x:(c.x+b.x*c.w)/w,y:(c.y+b.y*c.h)/h,w:b.w*c.w/w,h:b.h*c.h/h}}
+export function isInspectClass(s){return ["cup","bottle","bowl","book","clock","vase","cell phone","remote","keyboard","mouse","laptop","tv","chair","couch","potted plant","toaster","microwave","oven","refrigerator","sink","backpack","handbag","suitcase","teddy bear","toothbrush","hair drier","scissors","spoon","fork","banana","apple","orange","broccoli","carrot","sandwich","pizza","donut","cake","dining table","bed"].includes(s)}

@@ -1,3 +1,6 @@
 # APEX VISION Web 2.0
 
 Static web camera analyzer for iPhone Safari and desktop. Enable Pages from main / (root), open the HTTPS site, and tap Start camera. No native signing or downloads. Object mode uses TensorFlow.js COCO-SSD lite_mobilenet_v2; face mode uses MediaPipe Face Detector. Camera images are not uploaded by this app; model assets and code are fetched from external hosts. Face mode detects presence only, without identity or persistent person tracking. Object boxes use same-class adjacent-frame smoothing, not a persistent identity lock. New detections are needed to reappear after loss. Analysis FPS is not camera FPS. Stale overlays clear automatically. No guarantees of recognition accuracy or offline model access. Branding includes a reduced-resolution copy of the approved art and a vector icon. Native code removed from main; previous commit history remains. Device tests are required.
+
+## Web 2.1
+Camera requests 1280×720 (actual resolution shown); default object confidence 42%, uncertain boxes dashed; live overlay expiry adapts to measured inference time. Inspect center is a user-triggered frozen center crop with MobileNet V2 COCO-SSD for supported household items only. No optical zoom, persistent person tracking, or promised distance. Accuracy and camera speed need physical verification.
