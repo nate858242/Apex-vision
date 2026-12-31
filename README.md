@@ -4,3 +4,6 @@ Static web camera analyzer for iPhone Safari and desktop. Enable Pages from main
 
 ## Web 2.1
 Camera requests 1280×720 (actual resolution shown); default object confidence 42%, uncertain boxes dashed; live overlay expiry adapts to measured inference time. Inspect center is a user-triggered frozen center crop with MobileNet V2 COCO-SSD for supported household items only. No optical zoom, persistent person tracking, or promised distance. Accuracy and camera speed need physical verification.
+
+## Web 2.2
+Adaptive default adjusts analysis resolution between 320, 416 and 480 px using measured latency; Speed mode requests a shorter scheduling interval at 320 px. Canvas redraws on new observations or geometry changes rather than on every display frame. Telemetry updates are coalesced; inference stays single-flight, including still inspection. This does not add object categories, guarantee frame rate, or introduce persistent tracking. Physical device validation pending.

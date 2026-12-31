@@ -8,3 +8,6 @@ export function expiry(ms){return Math.max(1100,Math.min(2200,Math.round(ms*1.4+
 export function cropRegion(w,h,zoom){const z=Math.max(1,Math.min(2,zoom));return {x:(w-w/z)/2,y:(h-h/z)/2,w:w/z,h:h/z}}
 export function uncrop(b,c,w,h){return {...b,x:(c.x+b.x*c.w)/w,y:(c.y+b.y*c.h)/h,w:b.w*c.w/w,h:b.h*c.h/h}}
 export function isInspectClass(s){return ["cup","bottle","bowl","book","clock","vase","cell phone","remote","keyboard","mouse","laptop","tv","chair","couch","potted plant","toaster","microwave","oven","refrigerator","sink","backpack","handbag","suitcase","teddy bear","toothbrush","hair drier","scissors","spoon","fork","banana","apple","orange","broccoli","carrot","sandwich","pizza","donut","cake","dining table","bed"].includes(s)}
+export function nextEdge(edge,ms){const levels=[320,416,480];const i=levels.indexOf(edge);const n=i<0?1:i;if(ms>220)return levels[Math.max(0,n-1)];if(ms<95)return levels[Math.min(2,n+1)];return levels[n]}
+export function liveDelay(ms,base){return Math.max(16,Math.round(base-ms),Math.round(ms*.16))}
+export function ema(old,value){return old>0?old*.75+value*.25:value}
